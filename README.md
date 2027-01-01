@@ -226,7 +226,7 @@ Replace `--group-add 0` with the Docker socket GID on a native Linux host. Do no
 
 ### Monitoring
 
-Probe `/health` for availability. To export structured logs, traces and metrics from the Compose deployment, set:
+Probe `/health` for availability. Set the following deployment variables to export structured logs, traces and metrics.
 
 ```dotenv
 OTEL_EXPORTER_OTLP_ENDPOINT=https://gotcha.example.com
