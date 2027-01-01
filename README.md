@@ -224,6 +224,18 @@ docker run --rm -p 5050:8080 `
 
 Replace `--group-add 0` with the Docker socket GID on a native Linux host. Do not mount the socket into the runner image.
 
+### Monitoring
+
+Probe `/health` for availability. Set the following deployment variables to export structured logs, traces and metrics.
+
+```dotenv
+OTEL_EXPORTER_OTLP_ENDPOINT=https://gotcha.example.com
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer%20YOUR_INGEST_KEY
+```
+
+Use the Gotcha server ingest key in the deployment environment. The endpoint is the HTTPS base URL. Leave the endpoint empty to disable export. [Gotcha OTLP ingestion](https://getgotcha.ru/en/docs/logs/#otlp-post-v1logs)
+
 ## OpenAI client configuration
 
 Use the same API-key convention as OpenAI:
